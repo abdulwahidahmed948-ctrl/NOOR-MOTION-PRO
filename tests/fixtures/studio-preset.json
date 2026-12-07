@@ -1,0 +1,35 @@
+{
+  "format": "noor-studio-preset",
+  "version": 1,
+  "module": "titles",
+  "item": {
+    "id": "imported-studio-title",
+    "module": "titles",
+    "name": "Imported Studio Title",
+    "desc": "A studio-title preset used by the automated import test",
+    "category": "Custom",
+    "duration": 1.6,
+    "layout": "cinematic-center",
+    "animation": "mask-reveal",
+    "aspect": "16:9",
+    "tags": "imported arabic bilingual test",
+    "params": {
+      "title": "عنوان مستورد",
+      "subtitle": "IMPORTED TITLE / عنوان",
+      "brand": "NOOR STUDIO",
+      "script": "rtl",
+      "align": "center",
+      "fontSize": 1,
+      "color": "#ffffff",
+      "accent": "#ffb45e",
+      "intensity": 1,
+      "background": false,
+      "aspect": "16:9",
+      "duration": 1.6
+    },
+    "style": {
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "weight": 600
+    }
+  }
+}

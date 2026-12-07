@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Noor Motion Pro — layout harness</title>
+    <style>
+      body { margin: 0; background: #05060a; color: #cfd5e2; font: 13px "Segoe UI", Arial, sans-serif; }
+      h1 { font-size: 14px; margin: 14px 16px 4px; letter-spacing: .08em; }
+      p { margin: 0 16px 12px; color: #7c8496; font-size: 11px; }
+      .frames { display: flex; gap: 14px; align-items: flex-start; overflow: auto; padding: 0 16px 20px; }
+      .frame-wrap { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; overflow: hidden; background: #000; }
+      .frame-wrap > span { display: block; padding: 4px 8px; background: #12151d; font-size: 10px; color: #8b93a7; }
+      iframe { display: block; border: 0; background: #08090d; }
+    </style>
+  </head>
+  <body>
+    <h1>NOOR MOTION PRO / RESPONSIVE LAYOUT HARNESS</h1>
+    <p>Each frame loads the real panel at a specific viewport size.</p>
+    <div class="frames">
+      <div class="frame-wrap"><span>UXP docked panel · 430 × 760</span><iframe id="small" src="../index.html" width="430" height="760"></iframe></div>
+      <div class="frame-wrap"><span>Compact desktop · 900 × 760</span><iframe id="medium" src="../index.html" width="900" height="760"></iframe></div>
+      <div class="frame-wrap"><span>Floating desktop · 1280 × 760</span><iframe id="wide" src="../index.html" width="1280" height="760"></iframe></div>
+    </div>
+  </body>
+</html>

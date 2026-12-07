@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090d" />
+    <title>Noor Motion Pro</title>
+    <link rel="icon" href="icons/plugin-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="boot-splash" id="boot-splash" role="status" aria-live="polite">
+      <img class="boot-logo" src="branding/logo-320.png" alt="Noor Motion Pro logo" />
+      <h2>NOOR <span>MOTION PRO</span></h2>
+      <p>Professional motion studio for Adobe Premiere Pro</p>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
+      <small id="boot-status">Loading motion engine…</small>
+    </div>
+    <div class="app" id="app" data-pane="stage" data-host="browser" data-module="motion">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="branding/logo-96.png" alt="Noor Motion Pro" width="38" height="38" />
+          <div class="brand-copy">
+            <h1>NOOR <span>MOTION PRO</span></h1>
+            <p>Professional motion studio · Premiere Pro 26.2+</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="host-chip" class="host-chip" type="button" title="Host connection — inspect project, sequence, selection and capabilities">
+            <span class="host-dot" id="host-dot"></span>
+            <span id="host-label">Browser Preview</span>
+          </button>
+          <button id="btn-test" class="icon-btn" type="button" aria-label="Run diagnostics" title="Run diagnostics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12.5l2 2 4-4.5"/><path d="M12 3.5l2.2 1.6 2.7-.1 1 2.5 2.3 1.4-.7 2.6.7 2.6-2.3 1.4-1 2.5-2.7-.1L12 20.5l-2.2-1.6-2.7.1-1-2.5L3.8 15l.7-2.6-.7-2.6 2.3-1.4 1-2.5 2.7.1z"/></svg>
+          </button>
+          <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2h-4v-.2a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.6-1H2.8v-4H3a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 001.9.3A1.7 1.7 0 0010 3V2.8h4V3a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z"/></svg>
+          </button>
+          <button id="btn-help" class="icon-btn" type="button" aria-label="Help" title="Help and shortcuts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 114.2 1.9c-.9.7-1.8 1.2-1.8 2.4"/><path d="M12 17h.01"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="module-tabs" id="module-tabs" aria-label="Studio modules">
+        <button type="button" class="module-tab is-active" data-module="motion" title="Motion presets — entrances, exits, camera moves and loops">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 7l5 5-5 5"/><path d="M19 5v14"/></svg></span><span class="tab-label">Motion</span>
+        </button>
+        <button type="button" class="module-tab" data-module="titles" title="Typography — Arabic and English titles, lower thirds and animations">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14"/><path d="M12 6v12"/><path d="M9 18h6"/></svg></span><span class="tab-label">Titles</span>
+        </button>
+        <button type="button" class="module-tab" data-module="transitions" title="Transitions — native, paired-motion and energy overlays">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="8" height="10" rx="1"/><rect x="13" y="7" width="8" height="10" rx="1"/><path d="M9 12h6"/></svg></span><span class="tab-label">Transitions</span>
+        </button>
+        <button type="button" class="module-tab" data-module="effects" title="Effects — native filters and transparent overlay exports">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><span class="tab-label">Effects</span>
+        </button>
+        <button type="button" class="module-tab" data-module="graphics" title="Motion graphics — intros, lower thirds, social and infographics">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><span class="tab-label">Graphics</span>
+        </button>
+        <button type="button" class="module-tab" data-module="audio" title="Audio — sound effects, music beds, fades and WAV export">
+          <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2"/><path d="M8 8v8"/><path d="M12 5v14"/><path d="M16 9v6"/><path d="M20 11v2"/></svg></span><span class="tab-label">Audio</span>
+        </button>
+        <span class="module-tab-count" id="module-tab-count">83 motion presets</span>
+      </nav>
+
+      <nav class="pane-tabs" aria-label="Panel navigation">
+        <button type="button" class="pane-tab" data-pane-target="library">Presets</button>
+        <button type="button" class="pane-tab is-active" data-pane-target="stage">Preview</button>
+        <button type="button" class="pane-tab" data-pane-target="inspector">Adjust</button>
+      </nav>
+
+      <main class="layout" id="motion-layout">
+        <aside class="pane library" data-pane="library" aria-label="Preset library">
+          <div class="pane-head">
+            <div>
+              <span class="eyebrow">Browse</span>
+              <h2>Preset library</h2>
+              <p id="preset-count">83 motion presets</p>
+            </div>
+            <button id="btn-import" class="icon-btn small" type="button" aria-label="Import preset" title="Import preset JSON">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2.5h16V17"/></svg>
+            </button>
+          </div>
+          <div class="search-row">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <input id="preset-search" type="search" dir="auto" placeholder="Search presets, tags…" autocomplete="off" aria-label="Search presets" />
+            <button id="btn-clear-search" class="clear-btn" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div class="category-chips" id="category-chips" role="tablist" aria-label="Preset categories"></div>
+          <div class="pack-row">
+            <label for="preset-pack">Professional pack</label>
+            <select id="preset-pack" title="Curated professional preset packs"></select>
+            <span id="pack-count"></span>
+          </div>
+          <div class="preset-list" id="preset-list" role="listbox" aria-label="Motion presets"></div>
+          <div class="library-foot">
+            <label class="toggle-line"><input id="favorites-only" type="checkbox" /><span class="switch" aria-hidden="true"></span>Favorites only</label>
+            <span id="filter-summary">48 shown</span>
+          </div>
+        </aside>
+
+        <section class="pane workspace" data-pane="stage" aria-label="Motion preview">
+          <div class="stage-head">
+            <div>
+              <span class="eyebrow">Preview</span>
+              <h2 id="stage-title">NOOR — Demo Sequence</h2>
+            </div>
+            <div class="stage-tools">
+              <div class="segmented" role="group" aria-label="Preview mode">
+                <button id="mode-preset" type="button" class="seg is-active">Preset</button>
+                <button id="mode-timeline" type="button" class="seg">Timeline</button>
+              </div>
+              <button id="btn-safe" class="tool-btn" type="button" aria-pressed="false" title="Toggle safe margins">Safe</button>
+              <button id="btn-trails" class="tool-btn is-active" type="button" aria-pressed="true" title="Toggle motion trails">Trails</button>
+            </div>
+          </div>
+
+          <div class="stage" id="stage">
+            <canvas id="preview-canvas" width="1280" height="720" aria-label="Live motion preview"></canvas>
+            <button id="stage-play" class="stage-play" type="button" aria-label="Play preview">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z"/></svg>
+            </button>
+          </div>
+
+          <div class="transport">
+            <div class="transport-buttons">
+              <button id="btn-jump-start" class="transport-btn" type="button" aria-label="Jump to start" title="Jump to start">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="M18 6l-8 6 8 6z"/></svg>
+              </button>
+              <button id="btn-prev-frame" class="transport-btn" type="button" aria-label="Previous frame" title="Previous frame">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6z"/><path d="M6 5v14"/></svg>
+              </button>
+              <button id="btn-play" class="play-btn" type="button" aria-label="Play" title="Play / pause (Space)">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8z"/><path d="M13 5h3v14h-3z"/></svg>
+              </button>
+              <button id="btn-next-frame" class="transport-btn" type="button" aria-label="Next frame" title="Next frame">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6z"/><path d="M18 5v14"/></svg>
+              </button>
+              <button id="btn-jump-end" class="transport-btn" type="button" aria-label="Jump to end" title="Jump to end">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="M6 6l8 6-8 6z"/></svg>
+              </button>
+              <button id="btn-loop" class="toggle-btn is-active" type="button" aria-pressed="true" title="Loop preview">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V7a3 3 0 013-3h10l-2-2"/><path d="M20 15v2a3 3 0 01-3 3H7l2 2"/></svg>
+                Loop
+              </button>
+            </div>
+            <div class="time-readout" aria-live="off">
+              <span id="time-current">00:00:00:00</span>
+              <span class="time-sep">/</span>
+              <span id="time-total">00:00:03:00</span>
+            </div>
+          </div>
+          <input id="scrubber" class="scrubber" type="range" min="0" max="3" step="0.0333" value="0" aria-label="Preview scrubber" />
+
+          <div class="timeline-block">
+            <div class="timeline-head">
+              <div class="timeline-title">
+                <span class="eyebrow">Timeline</span>
+                <span id="timeline-summary">4 clips · 11.0s</span>
+              </div>
+              <div class="timeline-actions">
+                <button id="btn-add-clip" type="button">+ Clip</button>
+                <button id="btn-duplicate-clip" type="button">Duplicate</button>
+                <button id="btn-delete-clip" class="danger" type="button">Delete</button>
+              </div>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="track-label">V1</div>
+              <div class="track" id="timeline-track">
+                <div class="ruler" id="timeline-ruler"></div>
+                <div id="clip-lane" class="clip-lane"></div>
+                <div id="playhead" class="playhead"><span></span></div>
+              </div>
+            </div>
+            <p class="timeline-note">Preview timeline with demo media. Premiere applies to your real selection.</p>
+          </div>
+        </section>
+
+        <aside class="pane inspector" data-pane="inspector" aria-label="Preset controls">
+          <div class="pane-head">
+            <div>
+              <span class="eyebrow">Adjust</span>
+              <h2>Preset controls</h2>
+              <p id="inspector-preset-name">Fade In</p>
+            </div>
+            <button id="btn-reset-params" class="text-btn" type="button" title="Reset parameters">Reset</button>
+          </div>
+
+          <div class="selected-clip" id="selected-clip-card">
+            <span class="clip-swatch" id="selected-clip-swatch"></span>
+            <div class="selected-clip-copy">
+              <strong id="selected-clip-name">Golden Hour</strong>
+              <span id="selected-clip-meta">00:00 – 00:03 · No motion</span>
+            </div>
+            <button id="btn-remove-motion" class="text-btn danger" type="button" title="Remove motion from the preview clip">Remove</button>
+          </div>
+
+          <div class="control">
+            <label for="param-duration">Duration <output id="duration-value">0.60s</output></label>
+            <input id="param-duration" type="range" min="0.15" max="5" step="0.05" value="0.6" />
+            <div class="range-meta"><span>0.15s</span><span>5s</span></div>
+          </div>
+          <div class="control">
+            <label for="param-intensity">Intensity <output id="intensity-value">100%</output></label>
+            <input id="param-intensity" type="range" min="0" max="2" step="0.01" value="1" />
+            <div class="range-meta"><span>Off</span><span>200%</span></div>
+          </div>
+          <div class="control">
+            <label for="param-delay">Delay <output id="delay-value">0.00s</output></label>
+            <input id="param-delay" type="range" min="0" max="2" step="0.05" value="0" />
+            <div class="range-meta"><span>0s</span><span>2s</span></div>
+          </div>
+          <div class="control control-row">
+            <label for="param-easing">Easing</label>
+            <select id="param-easing"></select>
+          </div>
+          <div class="control" id="direction-control">
+            <label>Direction</label>
+            <div class="direction-pad" role="group" aria-label="Motion direction">
+              <button type="button" data-direction="up" aria-label="Up">↑</button>
+              <button type="button" data-direction="left" aria-label="Left">←</button>
+              <button type="button" data-direction="right" aria-label="Right">→</button>
+              <button type="button" data-direction="down" aria-label="Down">↓</button>
+            </div>
+          </div>
+
+          <div class="apply-block">
+            <button id="btn-apply" class="primary-btn" type="button">Apply to selected clip</button>
+            <div class="apply-sub">
+              <button id="btn-apply-all" type="button" title="Apply to every clip in the preview timeline">Apply to all</button>
+              <button id="btn-undo" type="button" disabled title="Undo preview change">Undo</button>
+              <button id="btn-redo" type="button" disabled title="Redo preview change">Redo</button>
+            </div>
+          </div>
+
+          <div class="keyframe-card">
+            <div class="keyframe-head"><span>Keyframe map</span><span id="keyframe-count">0 keys</span></div>
+            <div id="keyframe-map" class="keyframe-map"></div>
+          </div>
+
+          <div class="host-tools-card" id="host-tools-card">
+            <div class="keyframe-head"><span>Premiere host tools</span><span id="host-tools-badge">Browser</span></div>
+            <p id="host-tools-note">Native motion blur, time remapping and selection reading run only in Premiere.</p>
+            <div class="host-tools-grid">
+              <label class="host-wide">Ramp preset<select id="ramp-preset" title="Ready-made speed ramp values">
+                <option value="custom">Custom values</option>
+                <option value="smooth-slow">Smooth slow-motion</option>
+                <option value="fast-start">Fast start</option>
+                <option value="ramp-up">Ramp up</option>
+                <option value="whip">Whip ramp</option>
+              </select></label>
+              <label>Curve<select id="ramp-curve" title="Smooth Bezier or linear speed interpolation"><option value="smooth">Smooth</option><option value="linear">Linear</option></select></label>
+              <label>Ramp start %<input id="ramp-start" type="number" value="100" min="10" max="400" step="5" /></label>
+              <label>Ramp peak %<input id="ramp-peak" type="number" value="40" min="10" max="400" step="5" /></label>
+              <label>Ramp end %<input id="ramp-end" type="number" value="100" min="10" max="400" step="5" /></label>
+              <label>Peak position<input id="ramp-peak-position" type="number" value="0.5" min="0.1" max="0.9" step="0.05" title="Where the peak speed lands inside the clip" /></label>
+              <button id="btn-speed-ramp" type="button">Apply time remap</button>
+              <label>Blur length<input id="motion-blur-length" type="number" value="8" min="0" max="100" step="1" /></label>
+              <label>Blur angle<input id="motion-blur-angle" type="number" value="0" min="-180" max="180" step="1" /></label>
+              <label class="host-check"><input id="motion-blur-auto" type="checkbox" checked /> Auto angle from preset motion</label>
+              <button id="btn-motion-blur" type="button">Add native motion blur</button>
+            </div>
+          </div>
+
+          <div class="export-block">
+            <div class="export-head">
+              <span>Preset file</span>
+              <span id="custom-chip" class="chip" hidden>Custom</span>
+              <button id="btn-delete-preset" class="text-btn danger" type="button" hidden>Delete preset</button>
+            </div>
+            <div class="export-actions">
+              <button id="btn-export" type="button">Export JSON</button>
+              <button id="btn-copy" type="button">Copy JSON</button>
+              <button id="btn-import-inspector" type="button">Import</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <main class="layout studio-layout" id="studio-layout" hidden>
+        <aside class="pane library studio-library" data-pane="library" aria-label="Studio library">
+          <div class="pane-head">
+            <div>
+              <span class="eyebrow" id="studio-library-eyebrow">Typography</span>
+              <h2 id="studio-library-title">Text presets</h2>
+              <p id="studio-count">140 presets</p>
+            </div>
+            <button id="studio-import-json" class="icon-btn small" type="button" title="Import a saved studio preset" aria-label="Import studio preset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2.5h16V17"/></svg>
+            </button>
+          </div>
+          <div class="search-row">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <input id="studio-search" type="search" dir="auto" placeholder="Search the library…" autocomplete="off" aria-label="Search studio library" />
+            <button id="studio-clear-search" class="clear-btn" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div class="category-chips" id="studio-chips" role="tablist" aria-label="Studio categories"></div>
+          <div class="preset-list" id="studio-list" role="listbox" aria-label="Studio presets"></div>
+          <div class="library-foot studio-library-foot">
+            <label class="toggle-line"><input id="studio-favorites-only" type="checkbox" /><span class="switch" aria-hidden="true"></span>Favorites</label>
+            <select id="studio-collection-filter" class="collection-select" title="Collections">
+              <option value="all">All items</option>
+              <option value="favorites">Favorites</option>
+            </select>
+            <button id="studio-new-collection" class="text-btn" type="button" title="Create collection">＋ Collection</button>
+            <button id="studio-add-collection" class="text-btn" type="button" title="Add current item to collection">Add</button>
+            <span id="studio-filter-count">140 shown</span>
+          </div>
+        </aside>
+
+        <section class="pane workspace studio-workspace" data-pane="stage" aria-label="Studio preview">
+          <div class="stage-head">
+            <div>
+              <span class="eyebrow" id="studio-module-label">Typography</span>
+              <h2 id="studio-stage-title">Animated text</h2>
+            </div>
+            <div class="stage-tools">
+              <button id="studio-alpha-toggle" class="tool-btn" type="button" aria-pressed="false" title="Show transparent alpha background">Alpha</button>
+              <button id="studio-safe-toggle" class="tool-btn" type="button" aria-pressed="false" title="Show title-safe margins">Safe</button>
+              <button id="studio-loop-toggle" class="toggle-btn is-active" type="button" aria-pressed="true" title="Loop preview">Loop</button>
+            </div>
+          </div>
+          <div class="stage studio-stage" id="studio-stage">
+            <canvas id="studio-canvas" width="1280" height="720" aria-label="Studio motion preview"></canvas>
+            <button id="studio-stage-play" class="stage-play" type="button" aria-label="Play preview">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z"/></svg>
+            </button>
+            <span class="studio-alpha-badge" id="studio-alpha-badge" hidden>ALPHA</span>
+          </div>
+          <div class="transport studio-transport">
+            <div class="transport-buttons">
+              <button id="studio-jump-start" class="transport-btn" type="button" aria-label="Jump to start" title="Jump to start">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="M18 6l-8 6 8 6z"/></svg>
+              </button>
+              <button id="studio-prev-frame" class="transport-btn" type="button" aria-label="Previous frame" title="Previous frame">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-7 6 7 6z"/><path d="M6 5v14"/></svg>
+              </button>
+              <button id="studio-play-btn" class="play-btn" type="button" aria-label="Play" title="Play / pause">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l10 6-10 6z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8z"/><path d="M13 5h3v14h-3z"/></svg>
+              </button>
+              <button id="studio-next-frame" class="transport-btn" type="button" aria-label="Next frame" title="Next frame">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6z"/><path d="M18 5v14"/></svg>
+              </button>
+              <button id="studio-jump-end" class="transport-btn" type="button" aria-label="Jump to end" title="Jump to end">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="M6 6l8 6-8 6z"/></svg>
+              </button>
+            </div>
+            <div class="time-readout">
+              <span id="studio-time-current">00:00:00:00</span>
+              <span class="time-sep">/</span>
+              <span id="studio-time-total">00:00:03:00</span>
+            </div>
+          </div>
+          <input id="studio-scrubber" class="scrubber" type="range" min="0" max="4" step="0.0333" value="0" aria-label="Studio preview scrubber" />
+          <div class="studio-meta-row">
+            <span id="studio-preview-hint">Live canvas preview</span>
+            <span id="studio-canvas-label">16:9 · 1280×720</span>
+          </div>
+          <div class="studio-wave-card" id="studio-wave-card" hidden>
+            <div class="studio-wave-head"><span>Sound preview</span><span id="studio-wave-info">—</span></div>
+            <button id="studio-audio-play" class="primary-btn" type="button">▶ Preview sound</button>
+            <button id="studio-audio-stop" class="text-btn" type="button">Stop</button>
+            <button id="studio-audio-native" class="text-btn" type="button" title="Apply volume and fades to the selected Premiere audio clip">Apply volume/fade in Premiere</button>
+            <p class="studio-note">Browser preview uses Web Audio. Premiere output is a real 48 kHz / 16-bit WAV.</p>
+          </div>
+        </section>
+
+        <aside class="pane inspector studio-inspector" data-pane="inspector" aria-label="Studio controls">
+          <div class="pane-head">
+            <div>
+              <span class="eyebrow">Controls</span>
+              <h2 id="studio-item-name">Cinematic Center · Fade Up</h2>
+              <p id="studio-item-desc">Fade up typography for cinematic titles</p>
+            </div>
+            <button id="studio-reset" class="text-btn" type="button" title="Reset parameters">Reset</button>
+          </div>
+          <div class="studio-fields" id="studio-fields"></div>
+          <div class="studio-native-card" id="studio-native-card">
+            <div class="keyframe-head"><span>Premiere path</span><span id="studio-native-badge">Preview</span></div>
+            <p id="studio-native-text">Browser preview. Open in Premiere for native output.</p>
+            <div id="studio-native-details" class="studio-native-details"></div>
+          </div>
+          <div class="studio-note-card">
+            <strong>Output model</strong>
+            <p id="studio-output-note">Typography renders as a transparent PNG sequence. Native Premiere text insertion is not exposed by the UXP API.</p>
+            <p class="studio-saved-note">Every control is saved automatically for this item and survives reload.</p>
+          </div>
+          <div class="studio-actions">
+            <button id="studio-primary" class="primary-btn" type="button">Download image sequence</button>
+            <div class="apply-sub">
+              <button id="studio-export" type="button">Export</button>
+              <button id="studio-save-custom" type="button">Save custom</button>
+              <button id="studio-copy" type="button">Copy JSON</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-left">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">Preview ready</span>
+        </div>
+        <div class="status-right">
+          <span id="stats-text">0 clips · 0 keys</span>
+          <span id="version-badge" class="version-badge">v2.4.0</span>
+          <span id="host-badge">Browser preview</span>
+        </div>
+      </footer>
+
+      <input id="import-file" type="file" accept=".json,application/json" class="visually-hidden" aria-hidden="true" tabindex="-1" />
+      <input id="studio-import-file" type="file" accept=".json,application/json" class="visually-hidden" aria-hidden="true" tabindex="-1" />
+      <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+      <div id="modal-root" class="modal-root" hidden></div>
+      <div id="studio-modal-root" class="modal-root" hidden></div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/host.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/selftest.js"></script>
+    <script src="js/studio-data.js"></script>
+    <script src="js/studio-render.js"></script>
+    <script src="js/studio-audio.js"></script>
+    <script src="js/studio-export.js"></script>
+    <script src="js/studio.js"></script>
+    <script src="js/studio-selftest.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "noor-motion-pro",
+  "version": "2.4.0",
+  "description": "Noor Motion Pro — a motion preset engine for Adobe Premiere Pro with an independent browser preview.",
+  "author": "Noor",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "test": "node tests/premiere-mock-test.js"
+  }
+}

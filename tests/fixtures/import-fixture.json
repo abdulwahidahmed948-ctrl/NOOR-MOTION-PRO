@@ -1,0 +1,23 @@
+{
+  "format": "noor-motion-preset",
+  "version": 1,
+  "name": "Imported Slide",
+  "category": "custom",
+  "duration": 1.25,
+  "blurb": "File-imported motion used by the automated test suite",
+  "tags": "imported test slide",
+  "tracks": {
+    "position": [
+      { "t": 0, "x": 0.12, "y": 0, "ease": "easeOut" },
+      { "t": 1, "x": 0, "y": 0, "ease": "easeOut" }
+    ],
+    "scale": [
+      { "t": 0, "value": 0.94, "ease": "easeOut" },
+      { "t": 1, "value": 1, "ease": "easeOut" }
+    ],
+    "opacity": [
+      { "t": 0, "value": 0, "ease": "easeOut" },
+      { "t": 0.45, "value": 1, "ease": "easeOut" }
+    ]
+  }
+}

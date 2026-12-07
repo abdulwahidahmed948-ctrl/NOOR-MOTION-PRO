@@ -1,0 +1,67 @@
+{
+  "id": "com.noor.motionpro",
+  "name": "Noor Motion Pro",
+  "shortname": "noor-motion-pro",
+  "version": "2.4.0",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "26.2"
+  },
+  "manifestVersion": 5,
+  "requiredPermissions": {
+    "localFileSystem": "request",
+    "clipboard": "readAndWrite"
+  },
+  "entrypoints": [
+    {
+      "id": "noorpanel",
+      "type": "panel",
+      "minimumSize": {
+        "width": 360,
+        "height": 420
+      },
+      "maximumSize": {
+        "width": 2400,
+        "height": 2000
+      },
+      "preferredDockedSize": {
+        "width": 460,
+        "height": 680
+      },
+      "preferredFloatingSize": {
+        "width": 1120,
+        "height": 760
+      },
+      "label": {
+        "default": "Noor Motion Pro"
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/dark.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium"]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/light.png",
+          "scale": [1, 2],
+          "theme": ["lightest", "light"]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/plugin-icon.png",
+      "scale": [1, 2],
+      "theme": ["darkest", "dark", "medium", "lightest", "light", "all"],
+      "species": ["pluginList"]
+    }
+  ]
+}
