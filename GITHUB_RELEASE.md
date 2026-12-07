@@ -1,50 +1,29 @@
 # GitHub Release & GitHub Pages — Publishing Guide
 
-## Current environment status
+## Published release status
 
-- Git and GitHub CLI were installed with `winget`:
-  - `C:\Program Files\Git\cmd\git.exe`
-  - `C:\Program Files\GitHub CLI\gh.exe`
-- No Git repository exists yet in the project folder.
-- No Git remote is configured.
-- `gh auth status` reports: **not logged into any GitHub host**.
-- No `GH_TOKEN` or `GITHUB_TOKEN` environment variable is present.
+**Published and verified on 7 December 2026.**
 
-## Sign in to GitHub (browser)
+| Resource | Verified URL |
+| --- | --- |
+| Repository | https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO |
+| Website | https://abdulwahidahmed948-ctrl.github.io/NOOR-MOTION-PRO/ |
+| Release | https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO/releases/tag/v2.4.0 |
+| Direct ZIP | https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO/releases/download/v2.4.0/noor-motion-pro-2.4.0.zip |
 
-Open a new PowerShell window so the updated PATH is loaded, then run:
+- Repository visibility: **public**
+- GitHub Pages source: **main / docs**
+- GitHub Pages status: **built**
+- Release tag: **v2.4.0**
+- Release asset: **noor-motion-pro-2.4.0.zip**
+- Asset size: **392,555 bytes**
+- SHA-256: `1FC43257B4F21CAB2554B6B3696B9F9BE6C3051EDD117BF3635221F7C90C51E7`
+- Unauthenticated download verified: **HTTP 200**, checksum matches.
+- Developer credit: **Designed & Developed by Ahmed Abdulwahid**
 
-```powershell
-& "C:\Program Files\GitHub CLI\gh.exe" auth login --hostname github.com --git-protocol https --web
-```
-
-Choose:
-
-1. **GitHub.com**
-2. **HTTPS** as the Git protocol
-3. **Login with a web browser**
-4. Copy the one-time code shown in the terminal.
-5. Authorize GitHub in the browser.
-6. Verify:
-
-```powershell
-& "C:\Program Files\GitHub CLI\gh.exe" auth status
-```
-
-No password or personal access token needs to be shared in chat. The browser flow stores the credential in the system credential store.
-
-After authentication succeeds, the repository can be created, pushed, the release published and GitHub Pages enabled.
+The commands below are retained as a reproducible publishing record. The project is already published; do not repeat them unless creating a new release.
 
 ---
-
-The project was inspected and **no Git repository, remote or GitHub authentication was present** in this environment. Nothing has been published.
-
-Everything required to publish is prepared locally:
-
-- Website: `docs/index.html`
-- Production package: `dist/noor-motion-pro-2.4.0.zip`
-- Website-hosted package: `docs/downloads/noor-motion-pro-2.4.0.zip`
-- Release notes: `RELEASE_NOTES_2.4.0.md`
 
 ## 1. Create the repository
 

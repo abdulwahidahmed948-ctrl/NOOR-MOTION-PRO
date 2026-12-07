@@ -2,6 +2,10 @@
 
 **Designed & Developed by Ahmed Abdulwahid**
 
+**Official website:** https://abdulwahidahmed948-ctrl.github.io/NOOR-MOTION-PRO/
+**Repository:** https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO
+**Direct download:** https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO/releases/download/v2.4.0/noor-motion-pro-2.4.0.zip
+
 ## Release summary
 
 NOOR MOTION PRO 2.4.0 is the advanced professional engine release. It expands the creative library, adds curated professional packs, new cinematic transitions and title layouts, speed-ramp presets, curved audio fades and the official public website.
@@ -33,6 +37,17 @@ NOOR MOTION PRO 2.4.0 is the advanced professional engine release. It expands th
 6. Open Adobe Premiere Pro 26.2+ and open the panel.
 
 Full instructions are in `INSTALL.md`.
+
+## Compatibility
+
+- Adobe Premiere Pro **26.2+** with UXP support.
+- Windows 10/11 64-bit is the primary target.
+- macOS 12+ on a UXP-capable Premiere build requires a host smoke test.
+- Panel minimum size: 360 × 420 px.
+- Browser studio: modern Chromium, Firefox or Safari.
+- No runtime dependencies.
+
+Native host operations (transitions, Time Remapping, effects, audio keyframes, timeline insertion) require confirmation in a licensed Premiere installation. Automated mock tests are not proof of host success.
 
 ## Verification
 

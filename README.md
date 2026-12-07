@@ -6,6 +6,8 @@ Noor Motion Pro is a UXP panel with **738 creative items** across six modules. I
 
 **Designed & Developed by Ahmed Abdulwahid**
 
+> **Live release:** [GitHub repository](https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO) · [Official website](https://abdulwahidahmed948-ctrl.github.io/NOOR-MOTION-PRO/) · [Release v2.4.0](https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO/releases/tag/v2.4.0) · [Download ZIP](https://github.com/abdulwahidahmed948-ctrl/NOOR-MOTION-PRO/releases/download/v2.4.0/noor-motion-pro-2.4.0.zip)
+
 > **Version 2.4.0** · [Download the production package](dist/noor-motion-pro-2.4.0.zip) · [Website source](docs/index.html) · [Installation guide](INSTALL.md) · [Features](FEATURES.md) · [Changelog](CHANGELOG.md) · [Compatibility](COMPATIBILITY.md) · [Known limitations](LIMITATIONS.md)
 
 <p align="center">
